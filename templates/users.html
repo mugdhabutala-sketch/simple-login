@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <div class="dashboard-root">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo">✨</div>
+      <div class="brand-text">Simply Admin</div>
+      <button id="btnToggle" class="collapse-btn" aria-label="Toggle sidebar">≡</button>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item" href="{{ url_for('dashboard') }}"><span class="icon">📊</span> Dashboard</a>
+      <a class="nav-item active" href="{{ url_for('users') }}"><span class="icon">👥</span> Users</a>
+      <a class="nav-item" href="{{ url_for('testimonial') }}"><span class="icon">💬</span> Testimonials</a>
+      <a class="nav-item" href="{{ url_for('project_details') }}"><span class="icon">📘</span> Project Details</a>
+      <a class="nav-item" href="{{ url_for('achievements') }}"><span class="icon">🏆</span> <span class="label">Achievements</span></a>
+
+     
+      <a class="nav-item" href="#"><span class="icon">⚙️</span> <span class="label">Skills Learnt</span></a>
+	  <a class="nav-item" href="#"><span class="icon">⚙️</span> <span class="label">Future Goals</span></a>
+      <a class="nav-item danger" href="{{ url_for('logout') }}"><span class="icon">⎋</span> <span class="label">Logout</span></a>
+    </nav>
+  </aside>
+
+    <div class="page-users">
+  <div class="page-head">
+    <h2>Users</h2>
+    <div class="head-actions">
+      <button id="btnNewUser" class="btn">Create user</button>
+    </div>
+  </div>
+    
+
+  <div class="panel">
+    <div class="table-wrap">
+      <table class="simple-table users-table" aria-label="Users list">
+        <thead>
+          <tr>
+            <th>ID</th><th>Username</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr data-userid="{{ u.id }}" data-username="{{ u.username }}">
+            <td>#{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>
+              <button class="btn-small btn-edit" data-id="{{ u.id }}" data-username="{{ u.username }}">Edit</button>
+              <form class="inline-form" method="post" action="{{ url_for('delete_user', user_id=u.id) }}" onsubmit="return confirm('Delete user {{ u.username }}?');" style="display:inline">
+                <button type="submit" class="btn-small danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3">No users yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+    
+
+<!-- CREATE / EDIT MODAL (same form used for both) -->
+<div id="userModal" class="modal" aria-hidden="true">
+  <div class="modal-dialog">
+    <header class="modal-header">
+      <h3 id="modalTitle">Create user</h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </header>
+
+    <form id="userForm" method="post" action="{{ url_for('create_user') }}">
+      <input type="hidden" name="user_id" id="formUserId" value="">
+      <div class="modal-body">
+        <label>Username</label>
+        <input name="username" id="formUsername" required />
+
+        <label>Password <small id="pwdNote">(leave empty when editing if you don't want to change)</small></label>
+        <input name="password" id="formPassword" type="password" />
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="modalSubmit">Create</button>
+      </footer>
+    </form>
+  </div>
+</div>
+    
+
+<script src="{{ url_for('static', filename='users.js') }}"></script>
+<style>
+/* small inline styles for the users page only (keeps in one file) */
+.page-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; }
+.head-actions{ display:flex; gap:8px; align-items:center; }
+.inline-form { display:inline; }
+.btn-small.danger { background: rgba(255,80,80,0.12); color:#ff8a8a; }
+.modal { position: fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(1,6,12,0.6); z-index:80; }
+.modal[aria-hidden="false"] { display:flex; }
+.modal-dialog { width:420px; max-width:92%; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+.modal-header{ display:flex; justify-content:space-between; align-items:center; }
+.modal-header h3 { margin:0; }
+.modal-close { background:transparent; border:0; font-size:22px; cursor:pointer; color:var(--muted); }
+.modal-body { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.modal-body label { font-size:13px; color:var(--muted); }
+.modal-footer { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+.btn-secondary { background:rgba(255,255,255,0.03); color:var(--muted); border:0; padding:8px 12px; border-radius:8px; cursor:pointer; }
+</style>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Project Details{% endblock %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='project_details.css') }}">
+
+<div class="project-container">
+  <h1 class="project-title">Akara - Simply Application</h1>
+
+  <div class="project-box">
+    <ul class="project-points">
+      <li>Simply Application is basically for <strong>forecasting rebate of drugs.</strong></li>
+      <li>It provides <strong>fast forecasts</strong> and <strong>latest best estimates.</strong></li>
+      <li>Users are manufacturers of pharmaceutical products — mainly <strong>drugs and injections.</strong></li>
+      <li>This application helps them to create new forecasts and analyze <strong>product demand, sales, and market parameters.</strong></li>
+    </ul>
+
+    <!-- 🌐 Google Sheet Link -->
+    <div class="excel-link">
+      <a href="https://docs.google.com/spreadsheets/d/1UXlSko5Hzda4-1ThUMfkAoShIf8beOkhbCR_wJlNONk/edit?gid=1544237135#gid=1544237135" 
+         target="_blank" 
+         class="excel-btn">
+        📊 Open SIMPLY - Master Sheet
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Add simple animation effect when box appears
+  document.addEventListener("DOMContentLoaded", () => {
+    const box = document.querySelector(".project-box");
+    setTimeout(() => box.classList.add("visible"), 300);
+  });
+</script>
+
+{% endblock %}

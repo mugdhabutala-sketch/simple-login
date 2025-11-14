@@ -1,0 +1,28 @@
+cd C:\Users\MugdhaG\simple-login
+
+venv\Scripts\activate
+
+python app.py
+http://127.0.0.1:5000/login
+http://127.0.0.1:5000/users
+
+# tests/test_app_pytest.py
+# Playwright pytest tests for the simple-login Flask app.
+#
+# Requirements:
+#   pip install pytest pytest-playwright
+#   python -m playwright install
+#
+# Run:
+#   pytest -q
+python -m pytest -v
+
+
+
+
+
+pip install flask_sqlalchemy
+
+pip install flask
+
+pip install -r requirements.txt

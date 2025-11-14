@@ -1,0 +1,89 @@
+/* lamp.css - styles for lamp + login card (works with your existing base.css) */
+
+/* Basic layout for the login page */
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 40px); /* leave some breathing room for header if any */
+  padding: 20px;
+}
+
+.login-card {
+  width: 380px;
+  max-width: calc(100% - 40px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  padding: 20px 22px 26px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  text-align: center;
+}
+
+/* Lamp */
+.lamp-wrap { display:flex; justify-content:center; margin-bottom:6px; }
+.lamp-svg { width:120px; height:120px; }
+
+/* Default (unlit) lamp colors handled in SVG initial attributes */
+
+/* Add a pulsing glow animation when lit */
+@keyframes lampPulse {
+  0%   { opacity: 0.22; transform: scale(1); }
+  50%  { opacity: 0.36; transform: scale(1.06); }
+  100% { opacity: 0.22; transform: scale(1); }
+}
+
+/* lit state: when the container has .lamp-lit, styles change */
+.lamp-lit #lampGlow {
+  fill: rgba(255,230,160,0.18);
+  opacity: 1;
+  animation: lampPulse 1.6s ease-in-out infinite;
+  transform-origin: 60px 44px; /* center of glow */
+}
+
+/* bulb & filament change color when lit */
+.lamp-lit #lampBulb {
+  fill: #fff6c9;      /* warm bulb fill */
+  stroke: #f0d58a;
+}
+.lamp-lit #filament {
+  stroke: #ffcf6b;
+}
+
+/* Header text */
+.login-title { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
+.login-sub { margin: 4px 0 14px; color: rgba(255,255,255,0.72); font-size: 13px; }
+
+/* Form */
+.login-form { display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+
+.field { display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; }
+.field-label { font-size:12px; color: rgba(255,255,255,0.75); margin-left:6px; }
+.input-field {
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  outline: none;
+  font-size:14px;
+  transition: box-shadow .14s ease, transform .08s ease;
+}
+.input-field:focus { box-shadow: 0 8px 20px rgba(2,6,23,0.5); transform: translateY(-1px); }
+
+/* button */
+.btn { padding:10px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:700; }
+.btn.primary {
+  background: linear-gradient(90deg,#36d1dc 0%,#5b86e5 100%);
+  color:#06223a;
+  box-shadow: 0 8px 20px rgba(83,102,255,0.16);
+}
+
+/* small text */
+.small { margin-top:4px; font-size:13px; color: rgba(255,255,255,0.7); }
+.small a { color: #cfe6ff; text-decoration: underline; }
+
+/* responsive */
+@media (max-width:420px) {
+  .login-card { width: 92%; padding: 16px; }
+  .lamp-svg { width: 100px; height:100px; }
+}

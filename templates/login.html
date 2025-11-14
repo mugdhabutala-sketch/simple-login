@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<!-- load lamp CSS (separate file) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='lamp.css') }}">
+
+<div class="login-page">
+  <div class="login-card">
+    <!-- Lamp area -->
+    <div class="lamp-wrap" aria-hidden="true">
+      <!-- inline SVG lamp (scalable and styleable) -->
+      <svg id="lampSvg" class="lamp-svg" width="140" height="140" viewBox="0 0 120 120" role="img" aria-label="lamp icon">
+        <!-- glow ring (behind bulb) -->
+        <circle id="lampGlow" cx="60" cy="44" r="36" fill="#071025" opacity="0"></circle>
+
+        <!-- bulb -->
+        <ellipse id="lampBulb" cx="60" cy="44" rx="28" ry="20" fill="#2d3440" stroke="#1f2630" stroke-width="1"/>
+
+        <!-- filament -->
+        <path id="filament" d="M44 44 C52 54, 68 54, 76 44" stroke="#2a323a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- stand -->
+        <rect x="56" y="58" width="8" height="22" rx="2" fill="#2b3340"/>
+        <rect x="44" y="82" width="32" height="8" rx="3" fill="#202834"/>
+      </svg>
+    </div>
+
+    <!-- Title -->
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-sub">Sign in to continue</p>
+
+    <!-- Login form (posts to Flask /login) -->
+    <form id="loginForm" class="login-form" method="post" action="{{ url_for('login') }}">
+      <label class="field">
+        <span class="field-label">Username</span>
+        <input id="login-username" name="username" class="input-field" type="text" placeholder="username" required autocomplete="username">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Password</span>
+        <input id="login-password" name="password" class="input-field" type="password" placeholder="password" required autocomplete="current-password">
+      </label>
+
+      <button type="submit" class="btn primary">Log in</button>
+
+      <p class="small">No account? <a href="{{ url_for('register') }}">Register</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- load lamp JS -->
+<script src="{{ url_for('static', filename='lamp.js') }}"></script>
+{% endblock %}

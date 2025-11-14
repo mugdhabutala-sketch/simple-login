@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+<div class="dashboard-root">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo">✨</div>
+      <div class="brand-text">Simply Admin</div>
+      <button id="btnToggle" class="collapse-btn" aria-label="Toggle sidebar">≡</button>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" href="#"><span class="icon">📊</span> <span class="label">Dashboard</span></a>
+      <a class="nav-item" href="{{ url_for('users') }}"><span class="icon">👥</span> <span class="label">Users</span></a>
+	   <a class="nav-item" href="{{ url_for('testimonial') }}"><span class="icon">💬</span> <span class="label">Client Testimonial</span></a>
+<a class="nav-item" href="{{ url_for('project_details') }}"><span class="icon">📘</span> <span class="label">Project Details</span></a>
+
+     <a class="nav-item" href="{{ url_for('achievements') }}"><span class="icon">🏆</span> <span class="label">Achievements</span></a>
+
+     
+      <a class="nav-item" href="#"><span class="icon">⚙️</span> <span class="label">Skills Learnt</span></a>
+	  <a class="nav-item" href="#"><span class="icon">⚙️</span> <span class="label">Future Goals</span></a>
+      <a class="nav-item danger" href="{{ url_for('logout') }}"><span class="icon">⎋</span> <span class="label">Logout</span></a>
+	 
+
+	  
+
+    </nav>
+
+    <div class="sidebar-footer">
+	<small>version 1.0</small>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="search">
+        <input placeholder="Search..." aria-label="Search" id="searchInput"/>
+      </div>
+      <div class="top-actions" style="position:relative;">
+  <button class="icon-btn" title="Notifications">🔔</button>
+  <button class="icon-btn" title="Settings">⚙️</button>
+
+  <!-- Avatar Button -->
+  <button id="profileBtn" class="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profilePopup">
+    <span class="avatar">M</span>
+  </button>
+
+  <!-- Profile popup (hidden by default) -->
+  <div id="profilePopup" class="profile-popup" role="dialog" aria-hidden="true" aria-labelledby="profileName">
+    <div class="popup-arrow" aria-hidden="true"></div>
+
+    <div class="profile-row">
+      <div class="profile-photo">
+        <!-- replace with user avatar if available -->
+        <img src="{{ url_for('static', filename='images/mugdha_profile.png') }}" alt="Profile photo" onerror="this.style.display='none'">
+        <div class="profile-initial">{{ username[0] if username else 'M' }}</div>
+      </div>
+
+      <div class="profile-info">
+        <div id="profileName" class="profile-name">{{ username if username else 'Guest' }}</div>
+        <div class="profile-role">Member</div>
+        <a class="profile-link" href="{{ url_for('profile') }}">View profile</a>
+      </div>
+    </div>
+
+    <div class="popup-actions">
+      <a class="btn small" href="{{ url_for('profile') }}">Open Profile</a>
+      <a class="btn small danger" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+</div>
+
+    </header>
+
+   
+      <!-- CHART + RECENT TABLE -->
+      <div class="panels">
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <h3>Users over time</h3>
+            <div class="panel-actions">
+              <select id="rangeSelect" aria-label="Date range">
+                <option value="7">7d</option>
+                <option value="30" selected>30d</option>
+                <option value="90">90d</option>
+              </select>
+            </div>
+          </div>
+          <canvas id="trendChart" height="100" data-skip-init="true" style="width:100%;max-width:768px;display:block;height:auto;"></canvas>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-header">
+            <h3>Recent transactions</h3>
+            <div class="panel-actions">
+              <button class="btn-small" id="exportCsv">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="simple-table" aria-label="Recent transactions">
+              <thead>
+                <tr><th>Id</th><th>User</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#1123</td><td>Mugdha</td><td>$49.00</td><td><span class="status success">Paid</span></td><td>2025-11-03</td></tr>
+                
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY FEED -->
+      <div class="panels single-row">
+        <div class="panel activity-panel">
+          <div class="panel-header"><h3>Activity feed</h3></div>
+          <ul class="activity-list">
+            <li><strong>Mugdha</strong> created an account <span class="time">2h ago</span></li>
+            <li><strong>Payment</strong> succeeded for order #1123 <span class="time">4h ago</span></li>
+            <li><strong>Admin</strong> changed pricing plan <span class="time">1d ago</span></li>
+          </ul>
+        </div>
+
+        <div class="panel mini-panel">
+          <div class="panel-header"><h3>Quick actions</h3></div>
+          <div class="btn-row">
+            <button class="btn">Add user</button>
+            <button class="btn">Send message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Client-Reported Testing Bugs Reduction (Jan–Nov 2025)
+(function(){
+  const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+  const start = 60; const end = 5;
+  const steps = labels.length - 1;
+  const data = labels.map((_, i) => parseFloat((start + (end - start) * (i / steps)).toFixed(1)));
+
+  const canvas = document.getElementById('trendChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  // gradient for the line
+  const grad = ctx.createLinearGradient(0, 0, 0, canvas.height || 120);
+  grad.addColorStop(0, 'rgba(108,140,255,0.95)');
+  grad.addColorStop(1, 'rgba(124,201,255,0.25)');
+
+  const pointRadius = labels.map((_,i) => (i === 0 || i === labels.length-1) ? 6 : 3);
+
+  const annotatePlugin = {
+    id: 'pointAnnotations',
+    afterDatasetsDraw(chart) {
+      const {ctx, scales: {x, y}} = chart;
+      const ds = chart.data.datasets[0].data;
+      const firstIdx = 0; const lastIdx = ds.length - 1;
+      const firstX = x.getPixelForValue(firstIdx);
+      const firstY = y.getPixelForValue(ds[firstIdx]);
+      const lastX = x.getPixelForValue(lastIdx);
+      const lastY = y.getPixelForValue(ds[lastIdx]);
+
+      ctx.save();
+      // label style
+      ctx.fillStyle = '#e6eef8';
+      ctx.font = '12px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial';
+      ctx.textAlign = 'center';
+
+      // text annotations above points
+      ctx.fillText(ds[firstIdx] + '%', firstX, firstY - 14);
+      ctx.fillText(ds[lastIdx] + '%', lastX, lastY - 14);
+
+      // subtle highlight circles
+      ctx.fillStyle = 'rgba(124,170,255,0.95)';
+      ctx.beginPath(); ctx.arc(firstX, firstY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(lastX, lastY, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+    }
+  };
+
+  new Chart(ctx, {
+     type: 'line',
+     data: {
+      labels: labels,
+      datasets: [{
+        label: 'Reported bugs %',
+        data: data,
+        borderColor: grad,
+        backgroundColor: 'rgba(108,140,255,0.06)',
+        pointBackgroundColor: labels.map((_,i) => (i === 0 || i === labels.length-1) ? '#6c8cff' : 'rgba(255,255,255,0.85)'),
+        pointBorderColor: 'rgba(0,0,0,0)',
+        pointRadius: pointRadius,
+        tension: 0.28,
+        fill: true,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      // keep a wide 8:4 (2:1) aspect ratio so the chart is horizontally clear
+      maintainAspectRatio: true,
+      aspectRatio: 2,
+       plugins: {
+         title: { display: true, text: 'Client-Reported Testing Bugs Reduction (Jan–Nov 2025)', color: '#e6eef8', font: {size:14} },
+         legend: { display: false }
+       },
+       scales: {
+         x: { grid: { display: false }, ticks: { color: '#cbd6e6' } },
+         y: {
+           beginAtZero: true,
+           min: 0,
+           max: 65,
+           ticks: {
+            // show percentage ticks every 5% for compact readability
+            stepSize: 5,
+             callback: value => value + '%',
+             color: '#cbd6e6'
+           },
+           grid: { color: 'rgba(255,255,255,0.03)' }
+         }
+       },
+       interaction: { intersect: false, mode: 'index' }
+     },
+     plugins: [annotatePlugin]
+   });
+})();
+</script>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

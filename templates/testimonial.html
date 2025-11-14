@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Testimonials{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='testimonial.css') }}">
+
+<div class="test-wrap">
+  <div class="test-inner">
+    <div class="test-header">
+      <h2>Testimonials</h2>
+      <div class="test-tabs">
+        <button class="tab active" id="clientTab" onclick="showSection('client')">Client</button>
+        <button class="tab" id="teamTab" onclick="showSection('team')">Team</button>
+      </div>
+    </div>
+
+    <!-- CLIENT PANEL -->
+    <!-- CLIENT PANEL -->
+<div id="clientPanel" class="panel">
+  <div class="cards">
+    {% for c in clients %}
+    <div class="card client-card">
+      <div class="card-media">
+        <div class="initial">{{ c.author[0] }}</div>
+      </div>
+      <div class="card-body">
+        <p class="quote">“{{ c.text }}”</p>
+        <p class="who">— {{ c.author }}, <span>{{ c.role }}</span></p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+    <!-- TEAM PANEL -->
+    <div id="teamPanel" class="panel" hidden>
+      <div class="cards grid">
+        {% for t in team %}
+        <div class="card team-card">
+          <div class="card-media">
+            {% if t.avatar %}
+              <img src="{{ t.avatar }}" alt="{{ t.author }}">
+            {% else %}
+              <div class="initial small">{{ t.author[0] }}</div>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <p class="quote">“{{ t.text }}”</p>
+            <p class="who">— {{ t.author }}, <span>{{ t.role }}</span></p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(type) {
+  const clientPanel = document.getElementById('clientPanel');
+  const teamPanel = document.getElementById('teamPanel');
+  const clientTab = document.getElementById('clientTab');
+  const teamTab = document.getElementById('teamTab');
+
+  if (type === 'client') {
+    clientPanel.hidden = false;
+    teamPanel.hidden = true;
+    clientTab.classList.add('active');
+    teamTab.classList.remove('active');
+  } else {
+    teamPanel.hidden = false;
+    clientPanel.hidden = true;
+    teamTab.classList.add('active');
+    clientTab.classList.remove('active');
+  }
+}
+</script>
+
+{% endblock %}
