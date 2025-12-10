@@ -1,0 +1,88 @@
+llm-agent-poc/
+│ run_agent.py
+│ tools.py
+│ .env   (optional)
+│
+└── .venv/
+
+cd C:\Users\MugdhaG\simple-login\llm-agent-poc
+
+Activate the virtual environment
+
+.\.venv\Scripts\activate
+
+in powerhsell run: Set-ExecutionPolicy -ExecutionPolicy Unrestricted
+
+Install required packages:
+
+pip install playwright openai flask sqlalchemy werkzeug
+playwright install chromium
+
+
+
+pip install --upgrade pip
+pip install langchain langchain-openai playwright requests python-dotenv
+python -m playwright install chromium
+
+Set OPENAI_API_KEY in your environment
+
+
+check if playwright is working using: 
+
+python -c "from playwright.sync_api import sync_playwright; import sys; 
+try:
+    p = sync_playwright().start(); 
+    browser = p.chromium.launch(headless=True); 
+    print('Playwright is working!'); 
+    browser.close(); 
+    p.stop()
+except Exception as e:
+    print('Playwright FAILED:', e); sys.exit(1)"
+
+
+
+
+
+# temporary for this shell only
+$env:OPENAI_API_KEY="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# verify
+python -c "import os; print('Key visible to python?', os.getenv('OPENAI_API_KEY') is not None)"
+
+
+
+run:  Python run_agent.py
+python auth_test_new.py
+
+setx OPENAI_API_KEY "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"
+
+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
+
+setx OPENAI_API_KEY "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"
+
+setx OPENAI_API_KEY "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"
+
+
+-----------------------------------------------------------------------------------------------------
+# auth_test_new.py
+import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+try:
+    resp = client.models.list()   # new v1 style
+    print("Auth OK — models listed (count):", len(resp.data) if hasattr(resp, "data") else resp)
+except Exception as e:
+    print("Auth failed:", type(e).__name__, e)
+
+
+
+
+
+To test langchain version:
+pip show langchain
+python -c "import langchain, sys; print('langchain.__version__=', getattr(langchain,'__version__', 'UNKNOWN')); print('sys.executable=', sys.executable)"
+python -c "import langchain.agents as a; import inspect; print('agents members:\\n', inspect.getsource(a)[:800])"
+
+
+
